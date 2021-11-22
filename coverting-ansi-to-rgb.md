@@ -1,4 +1,4 @@
-```javascript```const low_rgb = [
+```javascript const low_rgb = [
   '#000000', '#800000', '#008000', '#808000', '#000080', '#800080', '#008080', '#c0c0c0',
   '#808080', '#ff0000', '#00ff00', '#ffff00', '#0000ff', '#ff00ff', '#00ffff', '#ffffff'
 ]
@@ -22,3 +22,4 @@ function ansi_rgb(ansi) {
 
   return `rgb(${r},${g},${b})`
 }
+```
