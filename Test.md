@@ -1,7 +1,1 @@
-<style>
-mark{
-    color:red;
-}
-</style>
-
-<mark>what is DataBase</mark>
+[![Semantic description of image](/images/path/to/folder/image.png "Hello World")*My caption*][about.gitlab.com]
