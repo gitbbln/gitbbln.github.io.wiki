@@ -3,6 +3,9 @@
   <!-- have to be followed by an empty line! -->
 
 ## *formatted* **heading** with [a](link)
+``` html
+<span style="color:blue">some *blue* text</span>. 
+```
 ```java
 code block
 ```
@@ -10,7 +13,7 @@ code block
   <details>
     <summary><u>nested</u> <b>stuff</b> (<i>click to expand</i>)</summary>
     <!-- have to be followed by an empty line! -->
-<span style="color:blue">some *blue* text</span>.
+
 A bit more than normal indentation is necessary to get the nesting correct,
  1. list
  1. with
