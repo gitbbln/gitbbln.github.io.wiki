@@ -15,7 +15,7 @@
 <br/>
 Если «обычная» компоновка основана как на блочном, так и на inline направлениях, flex layout основана на «направлениях flex-flow». Пожалуйста, посмотрите на этот рисунок из спецификации, объясняющий основную идею гибкого макета.<br/>
 <br/>
-<img src="/img/image-loader.svg" data-src="https://habrastorage.org/webt/ee/5h/1n/ee5h1np0idz_5_keo0y-jkklgc8.png"/><br/>
+<img src="https://css-tricks.com/wp-content/uploads/2018/10/01-container.svg"/><br/>
 <br/>
 Элементы будут расположены либо в направлении главной оси (<b>main axis</b> от <b>main-start</b> до <b>main-end</b>) или в направлении поперечной оси (<b>cross axis</b> от <b>cross-start</b> до <b>cross-end</b>).<br/>
 <br/>
