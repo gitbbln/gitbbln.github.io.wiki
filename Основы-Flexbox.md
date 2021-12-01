@@ -46,11 +46,12 @@
 <img src="/img/image-loader.svg" data-src="https://habrastorage.org/webt/zj/ag/li/zjagliftfs3t_etwgtarymg1xua.png" data-width="50%"/><br/>
 Устанавливает основную ось, таким образом определяя направление flex элементов, помещаемых в flex контейнер. Flexbox — это (помимо дополнительной упаковки) концепция однонаправленного макета. Думайте о flex элементах, как о первичных раскладках в горизонтальных рядах или вертикальных столбцах.<br/>
 <br/>
-``javascript
-<pre><code class="css">.container {
+```css
+.container {
   flex-direction: row | row-reverse | column | column-reverse;
-}</code></pre><br/>
+
 ```
+<br/>
 <ul>
 
 <li><b>row</b> (по умолчанию): слева направо в <b>ltr</b>; справа налево в <b>rtl</b></li>
