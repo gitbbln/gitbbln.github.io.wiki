@@ -15,7 +15,8 @@
 <br/>
 Если «обычная» компоновка основана как на блочном, так и на inline направлениях, flex layout основана на «направлениях flex-flow». Пожалуйста, посмотрите на этот рисунок из спецификации, объясняющий основную идею гибкого макета.<br/>
 <br/>
-<img src="https://css-tricks.com/wp-content/uploads/2018/10/01-container.svg"/><br/>
+
+
 <br/>
 Элементы будут расположены либо в направлении главной оси (<b>main axis</b> от <b>main-start</b> до <b>main-end</b>) или в направлении поперечной оси (<b>cross axis</b> от <b>cross-start</b> до <b>cross-end</b>).<br/>
 <br/>
@@ -29,12 +30,12 @@
 </ul><br/>
 </div></div><br/>
 <h2>Свойства для Родителя (flex контейнер)</h2><br/>
-<img src="https://css-tricks.com/wp-content/uploads/2018/10/01-container.svg"  data-width="50%"/><br/>
+<img src="https://css-tricks.com/wp-content/uploads/2018/10/01-container.svg"  width="25%"/><br/>
 <br/>
 <h4>display</h4><br/>
 Определяет flex контейнер; inline или block в зависимости от заданного значения. Включает flex контекст для всех потомков первого уровня.<br/>
 <br/>
-<pre><code class="css">.container {
+`<pr`e><code class="css">.container {
   display: flex; /* or inline-flex */
 }</code></pre><br/>
 Имейте в виду:<br/>
@@ -45,10 +46,13 @@
 <img src="/img/image-loader.svg" data-src="https://habrastorage.org/webt/zj/ag/li/zjagliftfs3t_etwgtarymg1xua.png" data-width="50%"/><br/>
 Устанавливает основную ось, таким образом определяя направление flex элементов, помещаемых в flex контейнер. Flexbox — это (помимо дополнительной упаковки) концепция однонаправленного макета. Думайте о flex элементах, как о первичных раскладках в горизонтальных рядах или вертикальных столбцах.<br/>
 <br/>
+``javascript
 <pre><code class="css">.container {
   flex-direction: row | row-reverse | column | column-reverse;
 }</code></pre><br/>
+```
 <ul>
+
 <li><b>row</b> (по умолчанию): слева направо в <b>ltr</b>; справа налево в <b>rtl</b></li>
 <li><b>row-reverse</b> справа налево <b>ltr</b>; слева направо в <b>rtl</b></li>
 <li><b>column</b>: так же, как и <b>row</b> но сверху вниз</li>
