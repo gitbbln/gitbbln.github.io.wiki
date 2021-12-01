@@ -29,7 +29,7 @@
 </ul><br/>
 </div></div><br/>
 <h2>Свойства для Родителя (flex контейнер)</h2><br/>
-<img src="/img/image-loader.svg" data-src="https://habrastorage.org/webt/ct/ui/-m/ctui-mc0cplausp0t7ij6sjswfe.png" data-width="50%"/><br/>
+<img src="https://css-tricks.com/wp-content/uploads/2018/10/01-container.svg"  data-width="50%"/><br/>
 <br/>
 <h4>display</h4><br/>
 Определяет flex контейнер; inline или block в зависимости от заданного значения. Включает flex контекст для всех потомков первого уровня.<br/>
