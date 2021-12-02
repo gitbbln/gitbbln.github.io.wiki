@@ -1,5 +1,6 @@
+
 Автор оригинала: css-tricks.com
-[](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
+![](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
 
 <details>
   <summary><b>Background</b></summary>
@@ -45,7 +46,7 @@ Recommendation](https://www.w3.org/TR/css-flexbox/) от октября 2017 г.
 Пожалуйста, посмотрите на этот рисунок из спецификации, объясняющий
 основную идею гибкого макета.
 
-[](https://css-tricks.com/wp-content/uploads/2018/11/00-basic-terminology.svg)
+![](https://css-tricks.com/wp-content/uploads/2018/11/00-basic-terminology.svg)
 
 Элементы будут расположены либо в направлении главной оси (**main axis**
 от **main-start** до **main-end**) или в направлении поперечной оси
@@ -75,7 +76,7 @@ Recommendation](https://www.w3.org/TR/css-flexbox/) от октября 2017 г.
 Свойства для Родителя (flex контейнер)
 --------------------------------------
 
-[](https://css-tricks.com/wp-content/uploads/2018/10/01-container.svg)
+![](https://css-tricks.com/wp-content/uploads/2018/10/01-container.svg)
 
 
 #### display
@@ -98,7 +99,7 @@ Recommendation](https://www.w3.org/TR/css-flexbox/) от октября 2017 г.
 #### flex-direction
 
 
-[](https://css-tricks.com/wp-content/uploads/2018/10/flex-direction.svg)
+![](https://css-tricks.com/wp-content/uploads/2018/10/flex-direction.svg)
 Устанавливает основную ось, таки
 м образом определяя направление flex
 элементов, помещаемых в flex контейнер. Flexbox --- это (помимо
@@ -124,7 +125,7 @@ flex элементах, как о первичных раскладках в г
 #### flex-wrap
 
 
-[](https://css-tricks.com/wp-content/uploads/2018/10/flex-wrap.svg)
+![](https://css-tricks.com/wp-content/uploads/2018/10/flex-wrap.svg)
 По умолчанию гибкие элементы будут пытаться уместиться на одной строке.
 Вы можете изменить это и позволить элементам переходить на новую строку
 по мере необходимости с помощью этого свойства.
@@ -161,7 +162,7 @@ flex элементах, как о первичных раскладках в г
 
 #### justify-content
 
-[](https://css-tricks.com/wp-content/uploads/2018/10/justify-content.svg)
+![](https://css-tricks.com/wp-content/uploads/2018/10/justify-content.svg)
 
 Это свойство определяет выравнивание вдоль главной оси. Оно помогает
 распределить дополнительный остаток свободного пространства, когда-либо
@@ -220,7 +221,7 @@ start / end / left / right еще нет в Chrome. В MDN [есть подро�
 #### align-items
 
 
-[](https://css-tricks.com/wp-content/uploads/2018/10/align-items.svg))
+![](https://css-tricks.com/wp-content/uploads/2018/10/align-items.svg))
 
 Это свойство определяет поведение по умолчанию того, как flex элементы
 располагаются вдоль поперечной оси на текущей линии. Думайте об этом как
@@ -256,7 +257,7 @@ start / end / left / right еще нет в Chrome. В MDN [есть подро�
 #### align-content
 
 
-[](https://css-tricks.com/wp-content/uploads/2018/10/align-content.svg)
+![](https://css-tricks.com/wp-content/uploads/2018/10/align-content.svg)
 Это свойство выравнивает линии в пределах flex контейнера, когда есть
 дополнительное пространство на поперечной оси, подобно тому, как
 **justify-content** выравнивает отдельные элементы в пределах главной
@@ -299,11 +300,11 @@ flex элементов.
 Свойства для первых дочерних элементов(flex элементы)
 -----------------------------------------------------
 
-[](https://css-tricks.com/wp-content/uploads/2018/10/02-items.svg)
+![](https://css-tricks.com/wp-content/uploads/2018/10/02-items.svg)
 
 #### order
 
-[](https://css-tricks.com/wp-content/uploads/2018/10/order.svg)
+![](https://css-tricks.com/wp-content/uploads/2018/10/order.svg)
 По умолчанию flex элементы располагаются в исходном порядке. Однако
 свойство **order** управляет порядком их появления в контейнере flex.
 
@@ -316,7 +317,7 @@ flex элементов.
 #### flex-grow
 
 
-[](https://css-tricks.com/wp-content/uploads/2018/10/order.svg)
+![](https://css-tricks.com/wp-content/uploads/2018/10/order.svg)
 
 Это свойство определяет способность flex элемента растягиваться в случае
 необходимости. Оно принимает значение от нуля, которое служит
@@ -376,7 +377,7 @@ flex элементов.
   <summary><span style="color:#0000FF">Смотрите этот рисунок</</span></summary>
   <!-- have to be followed by an empty line! -->
 
-[](https://www.w3.org/TR/css-flexbox-1/images/rel-vs-abs-flex.svg)
+![](https://www.w3.org/TR/css-flexbox-1/images/rel-vs-abs-flex.svg)
 
 </details>
 
@@ -401,7 +402,7 @@ flex элементов.
 
 #### align-self
 
-[](https://css-tricks.com/wp-content/uploads/2018/10/align-self.svg)
+![](https://css-tricks.com/wp-content/uploads/2018/10/align-self.svg)
 Это свойство позволяет переопределить выравнивание по умолчанию (или
 указанное с помощью **align-items**) для отдельных элементов flex.
 Пожалуйста, смотрите **align-items** свойство, чтобы понять доступные
