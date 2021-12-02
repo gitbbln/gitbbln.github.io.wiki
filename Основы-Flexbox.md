@@ -1,6 +1,5 @@
-
 Автор оригинала: css-tricks.com
-](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
+![](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
 
 <details>
   <summary><b>Background</b></summary>
