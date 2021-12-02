@@ -1,83 +1,77 @@
 
-Полное руководство по Flexbox полное-руководство-по-flexbox .
-[Автор оригинала: css-tricks.com
+Автор оригинала: css-tricks.com
 ](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
 
-
-::: {.spoiler}
-**Background**
-
-::: {.spoiler_text}
+<details>
+  <summary><b>Background</b></summary>
+  <!-- have to be followed by an empty line! -->
 Модуль Flexbox Layout (Flexible Box) ([W3C Candidate
 Recommendation](https://www.w3.org/TR/css-flexbox/) от октября 2017 г.)
 направлен на обеспечение более эффективного способа размещения,
 выравнивания и распределения пространства между элементами в контейнере,
 даже если их размер неизвестен и / или динамичен (Flex значит
-«гибкий»).\
-\
+«гибкий»).
+</details>
 Основная идея flex layout состоит в том, чтобы дать контейнеру
 возможность изменять ширину / высоту его элементов (и порядок), чтобы
 наилучшим образом заполнить доступное пространство (главным образом, для
 отображения на всех типах устройств с любым размером экрана). Flex
 контейнер расширяет элементы, чтобы заполнить доступное свободное
-пространство, или сжимает их, чтобы предотвратить переполнение.\
-\
+пространство, или сжимает их, чтобы предотвратить переполнение.
+
 Наиболее важно то, что макет flexbox не зависит от направления, в
 отличие от обычных макетов (block на вертикальной основе и inline на
 горизонтальной основе). Хотя они хорошо работают для страниц, им не
 хватает гибкости (без каламбура :-)) для поддержки больших или сложных
 приложений (особенно когда речь идет об изменении ориентации, изменении
-размера, растяжении, сжатии и т.д.).\
-\
+размера, растяжении, сжатии и т.д.).
+
 **Примечание**: Flexbox layout наиболее подходит для компонентов
 приложения и мелкомасштабных макетов, а Grid layout предназначен для
-макетов большего масштаба.\
-:::
-:::
+макетов большего масштаба.
 
 
+<details>
+  <summary><b>Основы и терминология</b></summary>
+  <!-- have to be followed by an empty line! -->
 
-::: {.spoiler}
-**Основы и терминология**
-
-::: {.spoiler_text}
 Поскольку flexbox --- это целый модуль, а не одно свойство, он включает
 в себя множество элементов с набором свойств. Некоторые из них
 предназначены для установки в контейнере (родительский элемент принято
 называть «flex контейнер»), в то время как другие предназначены для
-установки в дочерних элементах (так называемые «flex элементы»).\
-\
+установки в дочерних элементах (так называемые «flex элементы»).
+
 Если «обычная» компоновка основана как на блочном, так и на inline
 направлениях, flex layout основана на «направлениях flex-flow».
 Пожалуйста, посмотрите на этот рисунок из спецификации, объясняющий
-основную идею гибкого макета.\
-\
-![](./Полное%20руководство%20по%20Flexbox%20_%20Хабр_files/image-loader.svg)\
-\
+основную идею гибкого макета.
+
+![](https://css-tricks.com/wp-content/uploads/2018/11/00-basic-terminology.svg)
+
 Элементы будут расположены либо в направлении главной оси (**main axis**
 от **main-start** до **main-end**) или в направлении поперечной оси
-(**cross axis** от **cross-start** до **cross-end**).\
+(**cross axis** от **cross-start** до **cross-end**).
 
 
 -   **main axis** --- главная ось flex контейнера --- это основная ось,
     вдоль которой располагаются flex элементы. Будьте внимательны, эта
     ось не обязательна горизонтальная; это зависит от **flex-direction**
     свойства (см. ниже).
--   **main-start \| main-end** --- flex элементы помещаются в контейнер,
+-   **main-start | main-end** --- flex элементы помещаются в контейнер,
     начиная с main-start и заканчивая main-end.
 -   **main size** --- ширина или высота flex элемента, в зависимости от
     того, что находится в основном измерении. Определяется основным
-    размером flex элементов т.е. свойством \'width\' или \'height\', в
+    размером flex элементов т.е. свойством 'width' или 'height', в
     зависимости от того, что находится в основном измерении.
 -   **cross axis** --- ось перпендикулярная главной оси, называется
     поперечной осью. Её направление зависит от направления главной оси.
--   **cross-start \| cross-end** --- flex строки заполняются элементами
+-   **cross-start | cross-end** --- flex строки заполняются элементами
     и помещаются в контейнер, начиная от cross-start flex контейнера по
     направлению к cross-end.
 -   **cross size** --- ширина или высота flex элемента. В зависимости от
     css свойства flex-direction, это ширина или высота элемента. Это
     всегда поперечный размер flex элементов.
-
+</details>
 
 Свойства для Родителя (flex контейнер)
 --------------------------------------
@@ -87,10 +81,10 @@ Recommendation](https://www.w3.org/TR/css-flexbox/) от октября 2017 г.
 
 #### display
 
-\
+
 Определяет flex контейнер; inline или block в зависимости от заданного
-значения. Включает flex контекст для всех потомков первого уровня.\
-\
+значения. Включает flex контекст для всех потомков первого уровня.
+
 
     .container {
       display: flex; /* or inline-flex */
@@ -111,14 +105,14 @@ Recommendation](https://www.w3.org/TR/css-flexbox/) от октября 2017 г.
 элементов, помещаемых в flex контейнер. Flexbox --- это (помимо
 дополнительной упаковки) концепция однонаправленного макета. Думайте о
 flex элементах, как о первичных раскладках в горизонтальных рядах или
-вертикальных столбцах.\
-\
+вертикальных столбцах.
+
 
     .container {
       flex-direction: row | row-reverse | column | column-reverse;
     }
 
-\
+
 
 -   **row** (по умолчанию): слева направо в **ltr**; справа налево в
     **rtl**
@@ -126,22 +120,22 @@ flex элементах, как о первичных раскладках в г
 -   **column**: так же, как и **row** но сверху вниз
 -   **column-reverse**: то же самое, **row-reverse** но снизу вверх
 
-\
+
 
 #### flex-wrap
 
-\
+
 ![](https://css-tricks.com/wp-content/uploads/2018/10/flex-wrap.svg)
 По умолчанию гибкие элементы будут пытаться уместиться на одной строке.
 Вы можете изменить это и позволить элементам переходить на новую строку
-по мере необходимости с помощью этого свойства.\
-\
+по мере необходимости с помощью этого свойства.
+
 
     .container{
       flex-wrap: nowrap | wrap | wrap-reverse;
     }
 
-\
+
 
 -   **nowrap** (по умолчанию): все flex элементы будут в одной строке
 -   **wrap**: flex-элементы будут перенесены на несколько строк сверху
@@ -149,32 +143,32 @@ flex элементах, как о первичных раскладках в г
 -   **wrap-reverse**: flex-элементы будут перенесены на несколько строк
     снизу вверх.
 
-\
+
 Посмотреть визуальные демоверсии поведения flex-wrap можно
-[здесь](https://css-tricks.com/almanac/properties/f/flex-wrap/).\
-\
+[здесь](https://css-tricks.com/almanac/properties/f/flex-wrap/).
+
 
 #### flex-flow (Применяется к: родительскому элементу flex-контейнера)
 
-\
+
 Это сокращение для **flex-direction** и **flex-wrap** свойств, которые
 вместе определяют основные и поперечные оси flex контейнера. Значением
-по умолчанию является **row nowrap**.\
-\
+по умолчанию является **row nowrap**.
+
 
     flex-flow: <‘flex-direction’> || <‘flex-wrap’>
 
-\
+
 
 #### justify-content
 
 ![](https://css-tricks.com/wp-content/uploads/2018/10/justify-content.svg)
-\
+
 Это свойство определяет выравнивание вдоль главной оси. Оно помогает
 распределить дополнительный остаток свободного пространства, когда-либо
 все flex элементы в строке негибкие, либо гибкие, но достигли своего
 максимального размера. Это также обеспечивает некоторый контроль над
-выравниванием элементов, когда они переполняют линию.\
+выравниванием элементов, когда они переполняют линию.
 
 
     .container {
@@ -208,32 +202,32 @@ flex элементах, как о первичных раскладках в г
     расстояние между любыми двумя элементами (и расстояние до краев)
     было одинаковым.
 
-\
+
 Обратите внимание, что поддержка браузером этих значений имеет свои
 нюансы. Например, **space-between** никогда не получал поддержку Edge, а
 start / end / left / right еще нет в Chrome. В MDN [есть подробные
 графики](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content).
 Самые безопасные значения это **flex-start**, **flex-end** и
-**center**.\
-\
+**center**.
+
 Есть также два дополнительных ключевых слова, которые вы можете связать
 с этими значениями: **safe** и **unsafe**. Использование **safe**
 гарантирует, что как бы вы ни занимались этим типом позиционирования, вы
 не сможете расположить элемент таким образом, чтобы он отображался за
 пределами экрана (например, сверху) так, чтобы содержимое тоже не могло
-быть прокручено (это называется «потеря данных»).\
-\
+быть прокручено (это называется «потеря данных»).
+
 
 #### align-items
 
-\
-![](https://css-tricks.com/wp-content/uploads/2018/10/align-items.svg))\
-\
+
+![](https://css-tricks.com/wp-content/uploads/2018/10/align-items.svg))
+
 Это свойство определяет поведение по умолчанию того, как flex элементы
 располагаются вдоль поперечной оси на текущей линии. Думайте об этом как
 о justify-content версии для поперечной оси (перпендикулярной главной
-оси).\
-\
+оси).
+
 
     .container {
       align-items: stretch | flex-start | flex-end | center | baseline | first baseline | last baseline | start | end | self-start | self-end + ... safe | unsafe;
@@ -251,7 +245,7 @@ start / end / left / right еще нет в Chrome. В MDN [есть подро�
 -   **center**: элементы центрированы по поперечной оси
 -   **baseline**: элементы выровнены, по их базовой линии
 
-\
+
 **safe** и **unsafe** ключевые слова модификаторов могут быть
 использованы в сочетании со всеми из этих ключевых слов ([хотя это
 поддерживается не всеми
@@ -267,17 +261,17 @@ start / end / left / right еще нет в Chrome. В MDN [есть подро�
 Это свойство выравнивает линии в пределах flex контейнера, когда есть
 дополнительное пространство на поперечной оси, подобно тому, как
 **justify-content** выравнивает отдельные элементы в пределах главной
-оси.\
-\
+оси.
+
 **Примечание**: это свойство не действует, когда есть только одна строка
 flex элементов.
-\
+
 
     .container {
       align-content: flex-start | flex-end | center | space-between | space-around | space-evenly | stretch | start | end | baseline | first baseline | last baseline + ... safe | unsafe;
     }
 
-\
+
 
 -   **flex-start** / **start**: элементы, сдвинуты в начало контейнера.
     Более поддерживаемый **flex-start** использует, **flex-direction** в
@@ -295,7 +289,7 @@ flex элементов.
 -   **stretch** (по умолчанию): линии растягиваются, чтобы занять
     оставшееся пространство
 
-\
+
 **safe** и **unsafe** ключевые слова модификаторов могут быть
 использованы в сочетании со всеми из этих ключевых слов (хотя это
 поддерживается не всеми браузерами), это помогает предотвратить
@@ -328,8 +322,8 @@ flex элементов.
 Это свойство определяет способность flex элемента растягиваться в случае
 необходимости. Оно принимает значение от нуля, которое служит
 пропорцией. Это свойство, какое количество доступного пространства
-внутри гибкого контейнера должен занимать элемент.\
-\
+внутри гибкого контейнера должен занимать элемент.
+
 Если для всех элементов **flex-grow** установлено значение 1, оставшееся
 пространство в контейнере будет равномерно распределено между всеми
 дочерними элементами. Если один из дочерних элементов имеет значение 2,
@@ -379,34 +373,32 @@ flex элементов.
 дополнительное пространство распределяется в зависимости от его
 **flex-grow** значения.
 
-::: {.spoiler}
-**Смотрите этот рисунок.**
+<details>
+  <summary><span style="color:#0000FF">Смотрите этот рисунок</</span></summary>
+  <!-- have to be followed by an empty line! -->
 
-::: {.spoiler_text}
-![](./Полное%20руководство%20по%20Flexbox%20_%20Хабр_files/image-loader.svg)\
-:::
-:::
+![](https://www.w3.org/TR/css-flexbox-1/images/rel-vs-abs-flex.svg)
 
-\
+</details>
 
 #### flex
 
-\
+
 Это сокращение для использования **flex-grow**, **flex-shrink** и
 **flex-basis** вместе. Второй и третий параметры (**flex-shrink** и
 **flex-basis**) являются необязательными. По умолчанию это **0** **1**
-**auto**.\
-\
+**auto**.
+
 
     .item {
       flex: none | [ <'flex-grow'> <'flex-shrink'>? || <'flex-basis'> ]
     }
 
-\
+
 **Рекомендуется использовать это сокращенное свойство**, а не
 устанавливать отдельные свойства. Это сокращение разумно устанавливает
-другие значения.\
-\
+другие значения.
+
 
 #### align-self
 
@@ -421,7 +413,7 @@ flex элементов.
       align-self: auto | flex-start | flex-end | center | baseline | stretch;
     }
 
-\
+
 Обратите внимание что свойства **float**, **clear** и **vertical-align**
 не влияют на flex элементы.
 
@@ -522,40 +514,33 @@ margin установленное в **auto** во flex контейнере, п
       }
     }
 
-\
 
-::: {.spoiler}
-**Большие экраны**
+<details>
+  <summary><b>Большие экраны</b></summary>
+  <!-- have to be followed by an empty line! -->
+
 <p class="codepen" data-height="300" data-default-tab="html,result" data-slug-hash="YqaKYR" data-user="css-tricks" style="height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
   <span>See the Pen <a href="https://codepen.io/team/css-tricks/pen/YqaKYR">
   Demo Flexbox 2</a> by CSS-Tricks (<a href="https://codepen.io/team/css-tricks">@css-tricks</a>)
   on <a href="https://codepen.io">CodePen</a>.</span>
 </p>
 <script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script>
-:::
-:::
+</details>
+<details>
+  <summary><b>Средние экраны</b></summary>
+  <!-- have to be followed by an empty line! -->
 
-::: {.spoiler}
-**Средние экраны**
+![](./Полное%20руководство%20по%20Flexbox%20_%20Хабр_files/image-loader.svg)
+</details>
+  <details>
+  <summary><b>Маленькие экраны</b></summary>
+  <!-- have to be followed by an empty line! -->
+</details>
 
-::: {.spoiler_text}
-![](./Полное%20руководство%20по%20Flexbox%20_%20Хабр_files/image-loader.svg)\
-:::
-:::
-
-::: {.spoiler}
-**Маленькие экраны**
-
-::: {.spoiler_text}
-![](./Полное%20руководство%20по%20Flexbox%20_%20Хабр_files/image-loader.svg)\
-:::
-:::
-
-\
 Давайте попробуем что-то еще лучше, играя с гибкостью flex элементов!
 Как насчет 3-колоночного макета в полную высоту страницы с хедором и
-футером. И не зависит от исходного порядка элементов.\
-\
+футером. И не зависит от исходного порядка элементов.
+
 
     .wrapper {
       display: flex;
@@ -592,55 +577,45 @@ margin установленное в **auto** во flex контейнере, п
       .footer  { order: 4; }
     }
 
-\
 
-::: {.spoiler}
-**Большие экраны**
+<details>
+  <summary><b>Большие экраны</b></summary>
+  <!-- have to be followed by an empty line! -->
 
-::: {.spoiler_text}
 <p class="codepen" data-height="300" data-default-tab="html,result" data-slug-hash="vWEMWw" data-user="chriscoyier" style="height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
   <span>See the Pen <a href="https://codepen.io/chriscoyier/pen/vWEMWw">
   Demo Flexbox 3</a> by Chris Coyier  (<a href="https://codepen.io/chriscoyier">@chriscoyier</a>)
   on <a href="https://codepen.io">CodePen</a>.</span>
 </p>
 <script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script>
-::: {.spoiler}
-**Средние экраны**
+</details>
+<details>
+  <summary><b>Средние экраны</b></summary>
+  
+</details>
+  <details>
+  <summary><b>Маленькие экраны</b></summary>
+  <!-- have to be followed by an empty line! -->
+</details>
 
-::: {.spoiler_text}
-![](./Полное%20руководство%20по%20Flexbox%20_%20Хабр_files/image-loader.svg)\
-:::
-:::
-
-::: {.spoiler}
-**Маленькие экраны**
-
-::: {.spoiler_text}
-![](./Полное%20руководство%20по%20Flexbox%20_%20Хабр_files/image-loader.svg)\
-:::
-:::
-
-\
-
-::: {.spoiler}
-**Префикс для Flexbox**
-
-::: {.spoiler_text}
+  <details>
+  <summary><b>Префикс для Flexbox</b></summary>
+  <!-- have to be followed by an empty line! -->
 Flexbox требует префикса для лучшей поддержки в разных браузерах. Он не
 только включает в себя предварительные настройки с префиксом вендора, в
 нем есть совершенно разные имена свойств и значений. Это связано с тем,
 что спецификации Flexbox со временем менялись, существуют [«старые»,
 «tweener» и «новые»
-версии](https://css-tricks.com/old-flexbox-and-new-flexbox/).\
-\
+версии](https://css-tricks.com/old-flexbox-and-new-flexbox/).
+
 Возможно, лучший способ справиться с этим --- написать новый (и
 последний) синтаксис и запустить свой CSS через
 [Autoprefixer](https://css-tricks.com/autoprefixer/), который очень
-хорошо справляется с fallback.\
-\
-Кроме того, вот Sass \@mixin, чтобы помочь с некоторыми префиксами,
-который также дает вам представление о том, что нужно сделать:\
-\
+хорошо справляется с fallback.
+
+Кроме того, вот Sass @mixin, чтобы помочь с некоторыми префиксами,
+который также дает вам представление о том, что нужно сделать:
+
 
     @mixin flexbox() {
       display: -webkit-box;
@@ -675,14 +650,13 @@ Flexbox требует префикса для лучшей поддержки �
       @include order(2);
     }
 
-\
-:::
-:::
+</details>
+<details>
+  <summary><b>Другие источники</b></summary>
+  <!-- have to be followed by an empty line! -->
 
-::: {.spoiler}
-**Другие источники**
 
-::: {.spoiler_text}
+
 -   [Flexbox in the CSS
     specifications](http://www.w3.org/TR/css3-flexbox/)
 -   [Flexbox at
@@ -697,30 +671,27 @@ Flexbox требует префикса для лучшей поддержки �
     (FR)](http://www.alsacreations.com/tuto/lire/1493-css3-flexbox-layout-module.html)
 -   [Flexplorer by Bennett Feely](http://bennettfeely.com/flexplorer/)
 
-\
-:::
-:::
 
-::: {.spoiler}
-**Ошибки**
+</details>
+
+<details>
+  <summary><b>Ошибки</b></summary>
+  <!-- have to be followed by an empty line! -->
+
 
 ::: {.spoiler_text}
 Flexbox, конечно, не без ошибок. Лучшая коллекция из них, которую я
 видел, --- это [Flexbugs](https://github.com/philipwalton/flexbugs)
 Филипа Уолтона и Грега Витворта. Это репозиторий с открытым исходным
 кодом для отслеживания всех из них, поэтому я думаю, что лучше всего
-просто сослаться на него.\
-:::
-:::
+просто сослаться на него.
+</details>
+<details>
+  <summary><b>Поддержка в браузерах</b></summary>
+  <!-- have to be followed by an empty line! -->
 
-\
+Разбита по «версии» flexbox:
 
-Поддержка в браузерах
----------------------
-
-\
-Разбита по «версии» flexbox:\
-\
 
 -   (new) означает недавний синтаксис из спецификации (например
     **display: flex;**)
@@ -729,4 +700,62 @@ Flexbox, конечно, не без ошибок. Лучшая коллекци
 -   (old) означает старый синтаксис с 2009 года (например **display:
     box;**)
 
-\
+
+  <div class="caniuse">
+              <div class="caniuse-header">
+                <p>This browser support data is from <a href="https://caniuse.com/#feat=flexbox">Caniuse</a>, which has more detail. A number indicates that browser supports the feature at that version and up.</p>
+              </div>
+              <div class="caniuse-section">
+                <h4>Desktop</h4>
+                <table class="browser-support-table">
+                  <thead>
+                    <tr>
+                      <th class="chrome"><span>Chrome</span></th>
+                      <th class="firefox"><span>Firefox</span></th>
+                      <th class="ie"><span>IE</span></th>
+                      <th class="edge"><span>Edge</span></th>
+                      <th class="safari"><span>Safari</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="y yep" title="Chrome - "><span class="caniuse-agents-version version">21*</span></td>
+                      <td class="y yep" title="Firefox - "><span class="caniuse-agents-version version">28</span></td>
+                      <td class="a yep-nope yep-nope-partial" title="IE - "><span class="caniuse-agents-version version">11</span></td>
+                      <td class="y yep" title="Edge - "><span class="caniuse-agents-version version">12</span></td>
+                      <td class="y yep" title="Safari - "><span class="caniuse-agents-version version">6.1*</span></td>
+                    </tr>
+                </table>
+              </div>
+              <div class="caniuse-section">
+                <h4>Mobile / Tablet</h4>
+                <table class="browser-support-table">
+                  <thead>
+                    <tr>
+                      <th class="and_chr"><span>Android Chrome</span></th>
+                      <th class="and_ff"><span>Android Firefox</span></th>
+                      <th class="android"><span>Android</span></th>
+                      <th class="ios_saf"><span>iOS Safari</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="y yep" title="Android Chrome - "><span class="caniuse-agents-version version">96</span></td>
+                      <td class="y yep" title="Android Firefox - "><span class="caniuse-agents-version version">94</span></td>
+                      <td class="y yep" title="Android - "><span class="caniuse-agents-version version">4.4</span></td>
+                      <td class="y yep" title="iOS Safari - "><span class="caniuse-agents-version version">7.0-7.1*</span></td>
+                    </tr>
+                </table>
+              </div>
+            </div>
+---------------------
+
+
+Blackberry Browser 10+ поддерживает новый синтаксис.
+</details>
+
+Для получения дополнительной информации о том, как смешивать синтаксисы,
+чтобы получить лучшую поддержку браузера, пожалуйста, обратитесь к [этой
+статье (CSS-хитрости)](https://css-tricks.com/using-flexbox/) или [этой
+статье
+(DevOpera)](http://dev.opera.com/articles/view/advanced-cross-browser-flexbox/#fallbacks).
